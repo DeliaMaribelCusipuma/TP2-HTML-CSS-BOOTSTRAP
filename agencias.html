@@ -4,55 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agencias</title>
-  <!-- Bootstrap -->
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="css/estilos.css">
 
-  <style>
-    /* FLIP CORREGIDO */
-    .flip-card {
-      perspective: 1000px;
-      height: 300px; /* IMPORTANTE: evita que rompa el layout */
-    }
-
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.6s;
-      transform-style: preserve-3d;
-    }
-
-    .flip-card.flip .flip-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-front, .flip-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .flip-front img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-    }
-
-    .flip-back {
-      transform: rotateY(180deg);
-      background: #efd1f7;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-  </style>
 </head>
 
 <body>
