@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Turismo</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+        <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- INFO -->
+<section class="text-center py-4">
+  <h2>Contactanos</h2>
+  <p>Estamos listos para ayudarte ✈️</p>
+</section>
+
+<!-- FORM -->
+<section class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <form id="formulario" class="p-4 shadow rounded bg-light">
+
+        <!-- NOMBRE -->
+        <div class="mb-3">
+          <label>Nombre</label>
+          <input type="text" class="form-control" id="nombre" required pattern="[A-Za-z ]{3,}">
+          <small id="errorNombre" class="text-danger"></small>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" id="email" required>
+          <small id="errorEmail" class="text-danger"></small>
+        </div>
+
+        <!-- MENSAJE -->
+        <div class="mb-3">
+          <label>Mensaje</label>
+          <textarea class="form-control" id="mensaje" required></textarea>
+          <small id="errorMensaje" class="text-danger"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fa-solid fa-paper-plane"></i> Enviar
+        </button>
+
+        <!-- SPINNER -->
+        <div class="text-center mt-3 d-none" id="spinner">
+          <div class="spinner-border text-primary"></div>
+          <p>Enviando...</p>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-4">
+  <p>
+    <i class="fa-brands fa-facebook"></i>
+    <i class="fa-brands fa-instagram"></i>
+    <i class="fa-brands fa-whatsapp"></i>
+  </p>
+  <p>© 2026 Turismo</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalExito">
+  <div class="modal-dialog">
+    <div class="modal-content text-center">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">✔ Enviado</h5>
+      </div>
+
+      <div class="modal-body">
+        Tu mensaje fue enviado correctamente
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success" data-bs-dismiss="modal">OK</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+  let valido = {
+    nombre: false,
+    email: false,
+    mensaje: false
+  };
+
+  // NOMBRE
+  $("#nombre").on("input", function(){
+    let valor = $(this).val().trim();
+
+    if(valor.length < 3){
+      $("#errorNombre").text("Mínimo 3 caracteres");
+      valido.nombre = false;
+    } else {
+      $("#errorNombre").text("");
+      valido.nombre = true;
+    }
+  });
+
+  // EMAIL
+  $("#email").on("input", function(){
+    let valor = $(this).val();
+
+    if(!valor.includes("@") || !valor.includes(".")){
+      $("#errorEmail").text("Email inválido");
+      valido.email = false;
+    } else {
+      $("#errorEmail").text("");
+      valido.email = true;
+    }
+  });
+
+  // MENSAJE
+  $("#mensaje").on("input", function(){
+    let valor = $(this).val().trim();
+
+    if(valor.length < 10){
+      $("#errorMensaje").text("Mínimo 10 caracteres");
+      valido.mensaje = false;
+    } else {
+      $("#errorMensaje").text("");
+      valido.mensaje = true;
+    }
+  });
+
+  // SUBMIT
+  $("#formulario").submit(function(e){
+    e.preventDefault();
+
+    if(!valido.nombre || !valido.email || !valido.mensaje){
+      alert("⚠ Completá correctamente el formulario");
+      return;
+    }
+
+    $("#spinner").removeClass("d-none");
+
+    setTimeout(function(){
+      $("#spinner").addClass("d-none");
+
+      let modal = new bootstrap.Modal(document.getElementById('modalExito'));
+      modal.show();
+
+      $("#formulario")[0].reset();
+
+    }, 2000);
+  });
+
+});
+</script>
+
+</body>
+</html>

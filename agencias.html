@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agencias</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <style>
+    /* FLIP CORREGIDO */
+    .flip-card {
+      perspective: 1000px;
+      height: 300px; /* IMPORTANTE: evita que rompa el layout */
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flip .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .flip-front img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #efd1f7;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Turismo</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Agencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- INFO -->
+<section class="text-center p-5">
+  <h2>Agencias de Viajes</h2>
+  <p>Hacé click en cada tarjeta para ver más información</p>
+</section>
+
+<!-- CARDS -->
+<section class="container">
+  <div class="row g-4">
+
+    <!-- CARD 1 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="flip-card">
+        <div class="flip-inner">
+
+          <div class="flip-front card">
+            <img src="./img/buenos_aires.webp">
+            <div class="card-body text-center">
+              <h5>Viajes Mundo</h5>
+              <p>Internacionales</p>
+            </div>
+          </div>
+
+          <div class="flip-back">
+            <h5>Contacto</h5>
+            <p>📍 Buenos Aires</p>
+            <p>📞 +54 111 222 333</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="flip-card">
+        <div class="flip-inner">
+
+          <div class="flip-front card">
+            <img src="./img/jujuy_turismo.webp">
+            <div class="card-body text-center">
+              <h5>Turismo Norte</h5>
+              <p>Norte Argentino</p>
+            </div>
+          </div>
+
+          <div class="flip-back">
+            <h5>Contacto</h5>
+            <p>📍 Jujuy</p>
+            <p>📞 +54 388 456 789</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="flip-card">
+        <div class="flip-inner">
+
+          <div class="flip-front card">
+            <img src="./img/cordoba.webp">
+            <div class="card-body text-center">
+              <h5>Viajes Soñados</h5>
+              <p>Lujo</p>
+            </div>
+          </div>
+
+          <div class="flip-back">
+            <h5>Contacto</h5>
+            <p>📍 Córdoba</p>
+            <p>📞 +54 351 123 456</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="flip-card">
+        <div class="flip-inner">
+
+          <div class="flip-front card">
+            <img src="./img/mendoza.webp">
+            <div class="card-body text-center">
+              <h5>Aventura Total</h5>
+              <p>Aventura</p>
+            </div>
+          </div>
+
+          <div class="flip-back">
+            <h5>Contacto</h5>
+            <p>📍 Mendoza</p>
+            <p>📞 +54 261 789 456</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-4 mt-5">
+  <p>© 2026 Turismo</p>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).ready(function(){
+  $(".flip-card").click(function(){
+    $(this).toggleClass("flip");
+  });
+});
+</script>
+
+</body>
+</html>
